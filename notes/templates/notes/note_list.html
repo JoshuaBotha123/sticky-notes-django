@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Sticky Notes - {{ page_title }}{% endblock title %}
+{% block content %}
+  <h2>{{ page_title }}</h2>
+  <a class="button" href="{% url 'note_create' %}">+ Add note</a>
+  <div class="board">
+    {% for note in notes %}
+      <div class="note">
+        <h3><a href="{% url 'note_detail' pk=note.pk %}">{{ note.title }}</a></h3>
+        <p>{{ note.content|truncatewords:20 }}</p>
+      </div>
+    {% empty %}
+      <p>No notes yet. Click "Add note" to create one.</p>
+    {% endfor %}
+  </div>
+{% endblock content %}

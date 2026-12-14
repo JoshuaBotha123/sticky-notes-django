@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Sticky Notes - Delete {{ note.title }}{% endblock title %}
+{% block content %}
+  <h2>Delete note</h2>
+  <p>Are you sure you want to delete "{{ note.title }}"?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="button danger">Yes, delete</button>
+  </form>
+  <a class="button" href="{% url 'note_detail' pk=note.pk %}">Cancel</a>
+{% endblock content %}
